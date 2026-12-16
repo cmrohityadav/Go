@@ -20,6 +20,7 @@
 - [Variable](#variable)
 - [Primitive Data Types](#primitive-data-types)
 - [Go Format Specifiers](#Go-Format-Specifiers)
+- [Go fmt]
 - [Go Memory Allocation](#go-memory-allocation)
 - [Constant](#Constant)
 - [Pointers](#Pointers)
@@ -349,6 +350,39 @@ const (
     Saturday
 )
 
+//Explicit values (iota ke bina)
+type OrderType uint8
+
+const (
+    OrderTypeMarket    OrderType = 0
+    OrderTypeLimit     OrderType = 1
+    OrderTypeStopLoss  OrderType = 2
+)
+
+//Implicit values
+const (
+    MARKET OrderType = 0
+    LIMIT
+    SL
+)
+//Actually, Go mein omitted expression previous expression repeat karta hai, isliye yahan values 0, 0, 0 hongi.
+
+//Custom values
+const (
+    MARKET OrderType = 10
+    LIMIT  OrderType = 20
+    SL     OrderType = 30
+)
+
+//Bit flags
+const (
+    FlagMarket uint8 = 1 << 0 // 1
+    FlagLimit  uint8 = 1 << 1 // 2
+    FlagSL     uint8 = 1 << 2 // 4
+)
+
+
+
 ```
 - if we use **first Letter Capital** the it like: **Public**
 ```go
@@ -363,6 +397,8 @@ const LoginToken string = "abcdefg"
 | Specifier | Description                              | Example                     | Output         |
 | --------- | ---------------------------------------- | --------------------------- | -------------- |
 | `%v`      | Default format (prints the value)        | `fmt.Printf("%v", 42)`      | `42`           |
+| `%+v` | Struct fields ke names ke saath | `fmt.Printf("%+v", Order{101, "TCS"})` | `{ID:101 Symbol:TCS}` |
+| `%#v` | Go syntax representation | `fmt.Printf("%#v", 42)` | `42` |
 | `%T`      | Prints the data **type** of the variable | `fmt.Printf("%T", 42)`      | `int`          |
 | `%s`      | String                                   | `fmt.Printf("%s", "Rohit")` | `Rohit`        |
 | `%d`      | Integer (base 10)                        | `fmt.Printf("%d", 42)`      | `42`           |
@@ -371,11 +407,92 @@ const LoginToken string = "abcdefg"
 | `%c`      | Character (rune → ASCII)                 | `fmt.Printf("%c", 65)`      | `A`            |
 | `%t`      | Boolean (`true`/`false`)                 | `fmt.Printf("%t", true)`    | `true`         |
 | `%p`      | Pointer address (hex)                    | `fmt.Printf("%p", &x)`      | `0xc0000140a8` |
+| `%%` | Prints literal percentage symbol | `fmt.Printf("%%")` | `%` |
+| `%5d` | Minimum width 5, right aligned | `fmt.Printf("%5d", 42)` | `   42` |
+| `%-5d` | Minimum width 5, left aligned | `fmt.Printf("%-5d", 42)` | `42   ` |
+| `%05d` | Zero padding | `fmt.Printf("%05d", 42)` | `00042` |
+| `%+d` | Always show sign | `fmt.Printf("%+d", 42)` | `+42` |
+| `% d` | Space before positive number | `fmt.Printf("% d", 42)` | ` 42` |
+| `%.2f` | Float with 2 decimal places | `fmt.Printf("%.2f", 99.5)` | `99.50` |
+| `%8.2f` | Width 8, precision 2 | `fmt.Printf("%8.2f", 99.5)` | `   99.50` |
+| `%-8.2f` | Left aligned, width 8, precision 2 | `fmt.Printf("%-8.2f", 99.5)` | `99.50   ` |
+| `%.*f` | Precision supplied as an argument | `fmt.Printf("%.*f", 2, 99.567)` | `99.57` |
+
 
 
 
 
 - We use `unsafe.Sizeof(variable)` to Check Size of Variable, it return in `Bytes`
+
+## fmt 
+
+### Priting Methods
+
+#### fmt.Print()
+- Values print karta hai, automatically newline nahi lagata
+```go
+fmt.Print("Order ID: ")
+fmt.Print(101)
+fmt.Print(" Status: NEW")
+```
+
+#### fmt.Println()
+- Arguments ke beech **space** and  **end mein newline** add karta hai
+```go
+fmt.Println("Order ID:", 101)
+fmt.Println("Status:", "NEW")
+```
+#### fmt.Printf()
+- Formatted output deta hai. Ismein format specifiers use hote hain
+```go
+orderID := 101
+price := 2450.50
+
+fmt.Printf("Order ID: %d, Price: %.2f\n", orderID, price)
+```
+
+### String Formatting Methods
+- Sprint methods string return karte hain
+#### fmt.Sprint()
+- Multiple values ko string mein convert karta hai aur return karta hai
+```go
+    orderID := 101
+    symbol := "RELIANCE"
+    price := 2450.50
+
+    result := fmt.Sprint(orderID, symbol, price)
+
+    fmt.Println(result) //101RELIANCE2450.5
+```
+#### fmt.Sprintln()
+- Sprint() jaisa hi hai, lekin arguments ke beech space aur end mein newline add karta hai
+```go
+orderID := 101
+symbol := "RELIANCE"
+
+result := fmt.Sprintln(orderID, symbol)
+
+fmt.Print(result) //101 RELIANCE
+```
+
+#### fmt.Sprintf()
+- Formatted string return
+```go
+orderID := 101
+price := 2450.567
+
+result := fmt.Sprintf(
+    "Order ID: %d, Price: %.2f",
+    orderID,
+    price,
+)
+
+fmt.Println(result) //Order ID: 101, Price: 2450.57
+```
+
+
+
+
 
 ## Go Memory Allocation
 ### Primitive Types (int, float, bool, etc.)
