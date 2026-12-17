@@ -1,3 +1,3 @@
-module github.com/cmrohityadav/main
+module example_module
 
 go 1.23.5

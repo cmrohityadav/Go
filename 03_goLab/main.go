@@ -5,18 +5,33 @@ import "fmt"
 
 func main(){
 
-	order_id:=10001;
-	side:="BUY"
-	price:=50110
-	qty:=2;
+	var mymap map[int]string
 
-	actual_price:=(float64(price)/100)
+	if(mymap==nil){
+		fmt.Println("this is map is nil")
 
-	msg:=fmt.Sprintf("Order Id: %d side: %s Price: %.2f, Quantity: %d",order_id,side,actual_price,qty)
+	}
 
-	fmt.Println("Server Msg::",msg)
+	mymap=make(map[int]string);
+	if(mymap==nil){
+		fmt.Println("this is map is nil after make")
+
+	}
+
+	fmt.Println(mymap[1]);
+
+	mymap[10]="rohit"
+	mymap[20]="rahul"
+	fmt.Printf("This map after assiging value: %v",mymap)
+	fmt.Printf("\nThis map after assiging value: %+v",mymap)
+	fmt.Printf("\nThis map after assiging value: %#v\n",mymap)
+
+	value,oky:=mymap[10]
+
+	if oky {
+    fmt.Println("Key exists:", value)
+} else {
+    fmt.Println("Key does not exist")
 	
-
-
-	
+}
 }
