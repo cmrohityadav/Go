@@ -844,6 +844,79 @@ func main() {
 }
 
 ```
+
+```go
+package main
+
+import (
+    "errors"
+    "fmt"
+)
+
+type DBError struct {
+    Code    int
+    Message string
+}
+
+func (e *DBError) Error() string {
+    return e.Message
+}
+
+func getUser() error {
+    return &DBError{
+        Code:    404,
+        Message: "user not found",
+    }
+}
+
+func processUser() error {
+    err := getUser()
+
+    if err != nil {
+        return fmt.Errorf("service failed: %w", err)
+    }
+
+    return nil
+}
+
+func main() {
+    err := processUser()
+
+    var dbErr *DBError
+
+    if errors.As(err, &dbErr) {
+        fmt.Println("Error Code:", dbErr.Code)
+        fmt.Println("Error Message:", dbErr.Message)
+    }
+}
+```
+```go
+type APIError struct {
+    StatusCode int
+}
+
+func (e *APIError) Error() string {
+    return "API failed"
+}
+
+func callAPI() error {
+    return fmt.Errorf(
+        "request failed: %w",
+        &APIError{StatusCode: 500},
+    )
+}
+
+func main() {
+    err := callAPI()
+
+    var apiErr *APIError
+
+    if errors.As(err, &apiErr) {
+        fmt.Println(apiErr.StatusCode)
+    }
+}
+
+```
 ### `errors.Unwrap()`
 - Unwrap() ek layer neeche le jata hai, fir Original Error deta hai
 
