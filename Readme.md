@@ -1385,6 +1385,33 @@ nums:=[3]string{"rohit","yadav","yadav"};
 nums:=[2][2]int{{3,4},{5,6}};
 
 
+var prices [3]int = [3]int{10, 20, 30}
+
+var prices = [3]int{10, 20, 30}
+
+prices := [3]int{10, 20, 30}
+
+prices := [...]int{10, 20, 30}
+
+
+
+var prices [3]int
+
+prices[0] = 10
+prices[1] = 20
+prices[2] = 30
+
+var prices = [3]int{}
+
+prices[0] = 10
+prices[1] = 20
+prices[2] = 30
+
+prices := [3]int{}
+
+prices[0] = 10
+prices[1] = 20
+prices[2] = 30
 
 
 
@@ -1418,6 +1445,44 @@ ltp := make([]int, 5, 10)
 fmt.Println(cap(prices));
 // capacity -> maximium numbers of elements can fit
 
+
+```
+
+```go
+var prices []int
+
+prices = append(prices, 10)
+prices = append(prices, 20)
+prices = append(prices, 30)
+
+fmt.Println(prices) // [10 20 30]
+
+
+var prices = []int{}
+
+prices = append(prices, 10)
+prices = append(prices, 20)
+prices = append(prices, 30)
+
+fmt.Println(prices) // [10 20 30]
+
+prices := []int{}
+
+prices = append(prices, 10)
+prices = append(prices, 20)
+prices = append(prices, 30)
+
+fmt.Println(prices) // [10 20 30]
+
+
+var prices []int = []int{10, 20, 30}
+
+var prices2 = []int{10, 20, 30}
+
+prices3 := []int{10, 20, 30}
+
+
+var prices []int se slice nil hota hai, lekin var prices = []int{} se empty non-nil slice banta hai. Dono mein append() work karta hai
 ```
 
 
@@ -1469,6 +1534,48 @@ m := map[string][]int{
     "A": {1,2,3},
     "B": {4,5},
 }
+```
+```go
+var prices map[string]int
+
+prices = make(map[string]int)
+
+prices["TCS"] = 3500
+prices["INFY"] = 1500
+prices["WIPRO"] = 600
+
+fmt.Println(prices)
+
+
+var prices = make(map[string]int)
+
+prices["TCS"] = 3500
+prices["INFY"] = 1500
+prices["WIPRO"] = 600
+
+
+prices := make(map[string]int)
+
+prices["TCS"] = 3500
+prices["INFY"] = 1500
+prices["WIPRO"] = 600
+
+var prices map[string]int = map[string]int{
+    "TCS":   3500,
+    "INFY":  1500,
+    "WIPRO": 600,
+}
+
+var prices = map[string]int{
+    "TCS": 3500,
+    "INFY": 1500,
+}
+
+prices := map[string]int{
+    "TCS": 3500,
+    "INFY": 1500,
+}
+
 ```
 ### Access
 ```go 
